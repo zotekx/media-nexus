@@ -139,7 +139,7 @@ export function renderExcalidraw(container: HTMLElement, file: TFile): void {
 			const api = excalidrawApi();
 			const svg = await api?.createSVG(file.path, false, { withBackground: true, withTheme: true }, undefined, theme, 10);
 			if (!svg) throw new Error("No drawing");
-			const url = svgDataUrl(svg.outerHTML);
+			const url = svgDataUrl(new XMLSerializer().serializeToString(svg));
 			excalidrawCache.set(key, url);
 			showImage(container, url, file.basename);
 		} catch {

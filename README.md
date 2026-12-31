@@ -3,8 +3,9 @@
 A media library for [Obsidian](https://obsidian.md). It gathers the images, GIFs, videos, audio
 files, PDFs and diagrams of your vault into one searchable gallery, and shows which notes use each one.
 
-Media Nexus is based on [Media Hub](https://github.com/sahandps/obsidian-vault-gallery) by Sahand,
-and adds a few things I was missing:
+Media Nexus is based on the idea of [Media Hub](https://github.com/sahandps/obsidian-vault-gallery) by
+Sahand. It is not a fork: it was written from scratch and shares no code with it. It adds a few things
+I was missing:
 
 - **Media embedded from the web.** Every `![](https://…)` in your notes shows up in the gallery:
   images, GIFs, videos, audio and PDF links, not just files stored in the vault.
@@ -99,10 +100,20 @@ Open it with the grid icon in the left ribbon, or with the command **Media Nexus
   `.obsidian/plugins/media-nexus/data.json`. Your notes and files are never changed, except when you
   rename a file yourself.
 - Tags and collections follow files that are renamed or moved while the plugin is running.
-- Web media is loaded from its site exactly as your notes load it, without sending a referrer.
-  YouTube loads nothing until you press play.
-- Network detection is off by default. When on, it only sends `HEAD` requests to links you embedded.
-- No telemetry.
+- No telemetry, no accounts, no ads. Nothing is sent anywhere about you or your vault.
+- Files outside your vault are never read.
+
+### Network use
+
+Media Nexus only contacts sites you already embedded in your notes, plus YouTube. Specifically:
+
+- **Web media previews**: images, videos and other media linked with `![](https://…)` are loaded
+  from their own site, the same way the note loads them, without sending a referrer. Turn off
+  *Load web previews* to stop this in the gallery.
+- **YouTube**: thumbnails come from `i.ytimg.com` (also controlled by *Load web previews*). The
+  player (`youtube-nocookie.com`) loads only when you press play.
+- **Network detection** (off by default): when on, it sends a `HEAD` request (headers only) to
+  embedded links whose type is unknown, to learn whether they are an image, video, etc.
 
 ## Development
 
@@ -115,8 +126,8 @@ npm run lint    # Obsidian's review rules (eslint-plugin-obsidianmd)
 
 ## Credits
 
-- [Media Hub](https://github.com/sahandps/obsidian-vault-gallery) by Sahand, the plugin Media Nexus
-  is based on.
+- [Media Hub](https://github.com/sahandps/obsidian-vault-gallery) by Sahand, the plugin that inspired
+  Media Nexus.
 - [Excalidraw for Obsidian](https://github.com/zsviczian/obsidian-excalidraw-plugin) by Zsolt
   Viczián, used when installed to draw Excalidraw previews.
 
