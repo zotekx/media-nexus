@@ -127,6 +127,15 @@ npm run build   # type-check and production bundle
 npm run lint    # Obsidian's review rules (eslint-plugin-obsidianmd)
 ```
 
+Releases are built by GitHub Actions: bump the version in `manifest.json`, `package.json` and
+`versions.json`, commit, and push a tag with the same version (e.g. `git tag 0.1.3 && git push origin 0.1.3`).
+The release files carry a [build attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds),
+so you can check they were built from this repository:
+
+```sh
+gh attestation verify main.js --repo zotekx/media-nexus
+```
+
 ## Credits
 
 - [Media Hub](https://github.com/sahandps/obsidian-vault-gallery) by Sahand, the plugin that inspired

@@ -1,4 +1,4 @@
-// Bundles src/main.ts into main.js and copies the plugin files into the test vault.
+// Bundles src/main.ts into main.js and copies the plugin files into the test vault (not in CI).
 // `npm run dev` watches and rebuilds; `npm run build` makes one minified production build.
 import esbuild from "esbuild";
 import { builtinModules } from "node:module";
@@ -22,7 +22,8 @@ const installPlugin = {
 	name: "install-into-vault",
 	setup(build) {
 		build.onEnd(async (result) => {
-			if (result.errors.length === 0) await installIntoVault();
+			// GitHub Actions (CI) only builds the release files; there is no test vault there.
+			if (result.errors.length === 0 && !process.env.CI) await installIntoVault();
 		});
 	},
 };
