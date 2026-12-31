@@ -55,9 +55,7 @@ export function confirmAction(
 					confirmed = true;
 					modal.close();
 				});
-				// The red "mod-warning" style works on every Obsidian version; setDestructive()
-				// only exists from 1.13 and setWarning() is deprecated.
-				if (options.warning) b.buttonEl.addClass("mod-warning");
+				if (options.warning) b.setDestructive();
 				else b.setCta();
 			});
 		modal.onClose = () => resolve(confirmed);

@@ -1,4 +1,4 @@
-import { App, Notice, PluginSettingTab, requireApiVersion, Setting } from "obsidian";
+import { App, Notice, PluginSettingTab, Setting } from "obsidian";
 import type { SettingDefinitionItem } from "obsidian";
 import { MediaNexusSettings, normalizeHost } from "../data";
 import { MEDIA_KINDS, MediaKind } from "../media/kinds";
@@ -20,15 +20,8 @@ type ToggleKey = {
 	[K in keyof MediaNexusSettings]: MediaNexusSettings[K] extends boolean ? K : never;
 }[keyof MediaNexusSettings];
 
-/**
- * The settings are described once (`sections()`) and drawn two ways:
- * - Obsidian 1.13+: `getSettingDefinitions()`, so they also show up in the settings search.
- * - Older versions: `display()` draws the same rows by hand.
- */
+/** Declarative settings (Obsidian 1.13+), so they also show up in the settings search. */
 export class MediaNexusSettingTab extends PluginSettingTab {
-	/** Settings definitions (and their search) exist from Obsidian 1.13. */
-	private readonly declarative = requireApiVersion("1.13.0");
-
 	constructor(app: App, private readonly plugin: MediaNexusPlugin) {
 		super(app, plugin);
 	}
@@ -41,24 +34,9 @@ export class MediaNexusSettingTab extends PluginSettingTab {
 		}));
 	}
 
-	/** Fallback for Obsidian versions without settings definitions. */
-	override display(): void {
-		const { containerEl } = this;
-		containerEl.empty();
-		for (const section of this.sections()) {
-			new Setting(containerEl).setName(section.heading).setHeading();
-			for (const row of section.rows) {
-				const setting = new Setting(containerEl).setName(row.name);
-				if (row.desc) setting.setDesc(row.desc);
-				row.render(setting);
-			}
-		}
-	}
-
 	/** Redraws after a change that adds or removes rows. */
 	private refresh(): void {
-		if (this.declarative) this.update();
-		else this.display();
+		this.update();
 	}
 
 	private sections(): Section[] {

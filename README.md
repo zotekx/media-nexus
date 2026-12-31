@@ -79,6 +79,9 @@ move into a menu, phones get two columns, and the details panel opens full scree
 
 ## Installation
 
+Requires Obsidian 1.13 or later. Install it from **Settings → Community plugins → Browse** by searching
+for *Media Nexus*, or manually:
+
 Download `main.js`, `manifest.json` and `styles.css` from the
 [latest release](https://github.com/zotekx/media-nexus/releases/latest) into
 `<vault>/.obsidian/plugins/media-nexus/`, reload Obsidian and enable **Media Nexus** in

@@ -10,5 +10,7 @@ export default defineConfig([
 				projectService: { allowDefaultProject: ["eslint.config.*"] },
 			},
 		},
+		// Also run by the community directory review: APIs newer than manifest.json's minAppVersion.
+		rules: { "obsidianmd/no-unsupported-api": "error" },
 	},
 ]);

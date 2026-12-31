@@ -1,6 +1,6 @@
 {
   "name": "media-nexus",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Browse every piece of media in your vault: local files, media embedded from the web, and Canvas, Excalidraw and Mermaid diagrams. See where each one is used.",
   "main": "main.js",
   "private": true,
